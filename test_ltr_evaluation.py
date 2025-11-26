@@ -11,4 +11,21 @@ class TestLtrEvaluation(TestCase):
             ltrEvaluation("4 + 2   5")
         with self.assertRaises(ZeroDivisionError):
             ltrEvaluation("4 + 2  / (20 / 20 - 1)")
-        
+    
+    def test_ltr_eval_syntax(self):
+        with self.assertRaises(ValueError):
+            ltrEvaluation("10 + * 20")
+        with self.assertRaises(ValueError):
+            ltrEvaluation("10 + 20 -")
+
+    def test_ltr_eval_parentheses(self):
+        with self.assertRaises(ValueError):
+            ltrEvaluation("(10 + 20")
+        with self.assertRaises(ValueError):
+            ltrEvaluation("10 + 20)")
+        with self.assertRaises(ValueError):
+            ltrEvaluation("((10 + 20)")
+        with self.assertRaises(ValueError):
+            ltrEvaluation("(10 + 20))")
+        with self.assertRaises(ValueError):
+            ltrEvaluation(")10 + 20(")
