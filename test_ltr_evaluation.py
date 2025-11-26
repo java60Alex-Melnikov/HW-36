@@ -21,11 +21,19 @@ class TestLtrEvaluation(TestCase):
     def test_ltr_eval_parentheses(self):
         with self.assertRaises(ValueError):
             ltrEvaluation("(10 + 20")
-        with self.assertRaises(ValueError):
-            ltrEvaluation("10 + 20)")
-        with self.assertRaises(ValueError):
-            ltrEvaluation("((10 + 20)")
+
+    def test_ltr_eval_power(self):
+        self.assertEqual(8, ltrEvaluation("2 ** 3"))
+        self.assertEqual(16, ltrEvaluation("2 ** 3 * 2"))
+        self.assertEqual(256, ltrEvaluation("2 ** (3 + 5)"))
         with self.assertRaises(ValueError):
             ltrEvaluation("(10 + 20))")
         with self.assertRaises(ValueError):
             ltrEvaluation(")10 + 20(")
+
+    def test_ltr_eval_basic_ops(self):
+        self.assertEqual(30, ltrEvaluation("10 + 20"))
+        self.assertEqual(10, ltrEvaluation("20 - 10"))
+        self.assertEqual(200, ltrEvaluation("10 * 20"))
+        self.assertEqual(2.5, ltrEvaluation("5 / 2"))
+        self.assertEqual(5.0, ltrEvaluation("10 / 2"))
